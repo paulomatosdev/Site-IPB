@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPBRSD · Igreja Presbiteriana do Brasil no Residencial Santos Dumont</title>
+<meta name="description" content="Igreja Presbiteriana do Brasil no Residencial Santos Dumont, em Santa Maria, Brasília. Escola Bíblica aos domingos às 9h e culto às 18h.">
+<meta name="theme-color" content="#0b2219">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f5ef; --paper-2:#efece3; --card:#fff;
+  --ink:#13201a; --ink-2:#4b5550; --ink-3:#6b746f;
+  --green:#054d37; --green-2:#0b6b4c; --green-ink:#04402d; --night:#0b2219;
+  --line:rgba(19,32,26,.1); --line-2:rgba(19,32,26,.16);
+  --serif:'Newsreader',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+  --r-sm:10px; --r:16px; --r-lg:24px;
+  --wrap:1200px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--green-2);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid transparent;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--paper)}
+.btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-outline{border-color:var(--line-2);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink-3)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+
+/* cabeçalho */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease);color:#fff}
+.top.solid{background:rgba(247,245,239,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand b{display:block;font-size:16px;font-weight:600;letter-spacing:.01em;line-height:1.1}
+.brand small{display:block;font-size:12px;opacity:.72;line-height:1.3}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{padding:8px 12px;font-size:14px;font-weight:500;border-radius:8px;opacity:.82;transition:opacity .2s,background .2s}
+.menu a:hover{opacity:1;background:rgba(127,127,127,.12)}
+.top .btn-member{height:40px;padding:0 16px;font-size:14px;border-color:currentColor;border-color:rgba(255,255,255,.45)}
+.top.solid .btn-member{border-color:var(--line-2);color:var(--ink)}
+.top .btn-member:hover{background:rgba(127,127,127,.12)}
+.burger{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;margin-left:auto}
+.burger .ico{width:22px;height:22px}
+.drawer{position:fixed;inset:72px 0 auto;z-index:49;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 24px;display:none;flex-direction:column}
+.drawer.open{display:flex}
+.drawer a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.drawer .btn{margin-top:20px;justify-content:center}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--night)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,25,.55) 0%,rgba(11,34,25,.25) 35%,rgba(11,34,25,.85) 78%,var(--night) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:56px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.82);margin-bottom:20px}
+.eyebrow .ico{width:16px;height:16px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block}
+.hero p.lead{max-width:40rem;margin-top:24px;font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:rgba(255,255,255,.82)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.next{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;margin-top:56px;padding:20px 24px;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:640px}
+.next-day{width:56px;height:56px;border-radius:12px;background:#fff;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.next-day b{font-family:var(--serif);font-size:24px;font-weight:500}
+.next-day small{font-size:11px;font-weight:600;letter-spacing:.04em;margin-top:3px}
+.next-info span{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.next-info b{display:block;font-size:17px;font-weight:500;margin-top:2px}
+.next-when{font-size:14px;color:rgba(255,255,255,.82);white-space:nowrap}
+
+/* seções */
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.kicker{display:block;font-size:14px;font-weight:600;color:var(--green-2);margin-bottom:12px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.015em}
+.sec-head p{font-size:17px;color:var(--ink-2);max-width:44ch}
+h3{font-size:18px;font-weight:600;line-height:1.35}
+
+/* programação */
+.week{border-top:1px solid var(--line-2)}
+.slot{display:grid;grid-template-columns:140px 120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line-2);transition:background .25s var(--ease)}
+.slot:hover{background:linear-gradient(90deg,transparent,rgba(5,77,55,.04),transparent)}
+.slot-day{font-family:var(--serif);font-size:26px;line-height:1.1}
+.slot-time{font-size:15px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.slot-what b{display:block;font-size:18px;font-weight:600}
+.slot-what span{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
+.slot-tag{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.slot.today .slot-day::after{content:'Hoje';display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--green);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600}
+
+/* a igreja */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
+.about-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-photo figcaption{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:500;display:flex;gap:6px;align-items:center}
+.about-text p{font-size:17px;color:var(--ink-2);margin-top:20px}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:80px;position:relative}
+.timeline::before{content:'';position:absolute;top:7px;left:0;right:0;height:1px;background:var(--line-2)}
+.timeline .fill{position:absolute;top:7px;left:0;height:1px;background:var(--green);transform-origin:left;width:100%;transform:scaleX(0)}
+.tl{position:relative;padding-top:36px}
+.tl::before{content:'';position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--green)}
+.tl:last-child::before{background:var(--green)}
+.tl b{display:block;font-family:var(--serif);font-size:32px;font-weight:400;line-height:1;color:var(--green)}
+.tl span{display:block;font-size:15px;color:var(--ink-2);margin-top:10px;max-width:28ch}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:80px}
+.mvv article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.mvv h3{font-family:var(--serif);font-weight:400;font-size:26px}
+.mvv p,.mvv li{font-size:15px;color:var(--ink-2);margin-top:12px}
+.mvv ul{list-style:none}
+.mvv li{margin-top:8px;padding-left:18px;position:relative}
+.mvv li::before{content:'';position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--green-2)}
+.mvv li b{color:var(--ink);font-weight:600}
+
+/* pastor */
+.dark{background:var(--night);color:#fff}
+.dark .kicker{color:#8fd1b4}
+.pastor{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.pastor-photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-width:460px}
+.pastor-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pastor blockquote{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.3;margin-top:24px;color:#fff}
+.pastor blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:rgba(255,255,255,.65);margin-top:16px}
+.pastor p.bio{color:rgba(255,255,255,.75);margin-top:24px;max-width:52ch}
+.pastor .hero-actions{margin-top:32px}
+
+/* último culto */
+.video{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:120px;padding-top:80px;border-top:1px solid rgba(255,255,255,.12)}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.player button{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.5))}
+.play{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--ease)}
+.player button:hover .play{transform:scale(1.06)}
+.play .ico{width:26px;height:26px;fill:currentColor;margin-left:3px}
+.video h3{font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.15;margin-top:8px}
+.video p{color:rgba(255,255,255,.72);margin-top:16px}
+.video .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;font-size:14px;color:rgba(255,255,255,.7)}
+.video .meta span{display:flex;align-items:center;gap:6px}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:500;margin-top:28px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.link .ico{width:16px;height:16px;transition:transform .2s var(--ease)}
+.link:hover .ico{transform:translateX(3px)}
+
+/* sociedades e ministérios */
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);margin-bottom:40px;position:relative}
+.tabs button{position:relative;z-index:1;height:40px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-2);transition:color .2s}
+.tabs button[aria-selected="true"]{color:#fff}
+.tabs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--green);transition:transform .35s var(--ease),width .35s var(--ease)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.group:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(19,32,26,.35)}
+.group-img{aspect-ratio:16/10;background:var(--paper-2);overflow:hidden}
+.group-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.group:hover .group-img img{transform:scale(1.04)}
+.group-img.mono{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--green),var(--night));color:#fff;font-family:var(--serif);font-size:44px}
+.group-body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.group-body small{font-size:13px;font-weight:600;color:var(--green-2)}
+.group-body p{font-size:15px;color:var(--ink-2)}
+.group-body .who{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+.group-body .who b{color:var(--ink);font-weight:500}
+
+/* projetos */
+.projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.project{padding:28px 24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.project .ico{width:24px;height:24px;color:var(--green)}
+.project h3{margin-top:20px}
+.project .when{display:block;font-size:13px;font-weight:600;color:var(--green-2);margin-top:4px}
+.project p{font-size:15px;color:var(--ink-2);margin-top:12px}
+
+/* liderança */
+.leaders h3.group-title{font-family:var(--serif);font-size:28px;font-weight:400;margin:56px 0 24px}
+.leaders h3.group-title:first-of-type{margin-top:0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 20px}
+.person img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);background:var(--paper-2);filter:saturate(.92)}
+.person-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:var(--r);background:linear-gradient(160deg,var(--green),var(--night));color:#fff;font-family:var(--serif);font-size:44px}
+.person b{display:block;font-size:16px;font-weight:600;margin-top:12px}
+.person span{display:block;font-size:14px;color:var(--ink-3)}
+
+/* galeria */
+.gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:120px;gap:12px}
+.gallery figure{border-radius:var(--r-sm);overflow:hidden;background:var(--paper-2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gallery figure:hover img{transform:scale(1.04)}
+.g1{grid-column:span 5;grid-row:span 3}.g2{grid-column:span 4;grid-row:span 2}.g3{grid-column:span 3;grid-row:span 2}
+.g4{grid-column:span 3;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 5;grid-row:span 2}.g7{grid-column:span 3;grid-row:span 2}
+
+/* contribua (janela aberta pelo menu) */
+.give-dlg{position:fixed;border:0;padding:0;background:transparent;width:min(960px,calc(100% - 32px));max-width:none;margin:auto;max-height:calc(100dvh - 32px);overflow:auto;border-radius:var(--r-lg)}
+.give-dlg::backdrop{background:rgba(8,20,15,.6);backdrop-filter:blur(4px)}
+.give-dlg .give{box-shadow:0 24px 64px rgba(0,0,0,.3)}
+.give-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}
+.give-close:hover{background:rgba(255,255,255,.22)}
+.give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:var(--green);color:#fff;border-radius:var(--r-lg);padding:56px}
+.give p{color:rgba(255,255,255,.8);margin-top:16px;max-width:42ch}
+.give small{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:20px;max-width:46ch}
+.bank{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:8px 24px}
+.bank div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.bank div:last-child{border-bottom:0}
+.bank span{color:rgba(255,255,255,.7)}
+.bank b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.copy{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 10px;border-radius:999px;background:#fff;color:var(--green);font-size:13px;font-weight:600}
+.copy .ico{width:14px;height:14px}
+.bank .copy span{color:inherit}
+
+/* visite */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+.contacts{display:flex;flex-direction:column;gap:4px;margin-top:32px}
+.contact{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.contact .ico{width:20px;height:20px;color:var(--green);margin-top:3px}
+.contact span{display:block;font-size:13px;color:var(--ink-3)}
+.contact b{display:block;font-size:16px;font-weight:500}
+.contact a:hover{color:var(--green)}
+.socials{display:flex;gap:8px;margin-top:28px}
+.socials a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,border-color .2s}
+.socials a:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.map{border-radius:var(--r-lg);overflow:hidden;min-height:420px;background:var(--paper-2);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+
+/* rodapé */
+footer{background:var(--night);color:rgba(255,255,255,.75);padding:72px 0 40px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot .brand{color:#fff}
+.foot p{font-size:14px;margin-top:16px;max-width:36ch}
+.foot h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:12px}
+.foot li{list-style:none;margin-top:8px;font-size:14px}
+.foot a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+
+/* entradas (Motion aplica); sem JS tudo aparece */
+.js [data-reveal]>*{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js [data-reveal].in>*{opacity:1;transform:none}
+.js .hero h1 .ln span,.js .hero [data-hero]{opacity:0}
+
+@media (max-width:1024px){
+  .menu{display:none}
+  .burger{display:flex}
+  .top .btn-member{display:none}
+  .sec-head,.about,.pastor,.video,.give,.visit{grid-template-columns:1fr}
+  .sec-head{gap:16px}
+  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pastor-photo{max-width:none;aspect-ratio:4/3}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .sec{padding:80px 0}
+  .slot{grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0}
+  .slot-day{font-size:22px}
+  .slot-time{grid-column:2;grid-row:1}
+  .slot-what{grid-column:1/-1}
+  .slot-tag{display:none}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
+  .timeline::before,.timeline .fill{display:none}
+  .mvv,.groups,.projects{grid-template-columns:1fr}
+  .next{grid-template-columns:auto 1fr;margin-top:40px}
+  .next-when{grid-column:1/-1}
+  .gallery{grid-auto-rows:90px}
+  .g1,.g6{grid-column:span 12}.g2,.g3,.g4,.g5,.g7{grid-column:span 6}
+  .give{padding:32px 24px}
+  .bank div{flex-direction:column;gap:2px}
+  .bank b{text-align:left}
+  .foot{grid-template-columns:1fr}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .js [data-reveal]>*,.js .hero h1 .ln span,.js .hero [data-hero]{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<dialog class="give-dlg" id="contribua" aria-labelledby="contribua-t">
+    <div class="give">
+      <div>
+        <span class="kicker" style="color:#a9e3c8">Dízimos, ofertas e missões</span>
+        <h2 id="contribua-t">Contribua com a obra</h2>
+        <p>Sua contribuição sustenta o culto, os projetos na comunidade e o envio de missionários.</p>
+        <small>Confira os dados antes de transferir. A igreja não se responsabiliza por contribuições feitas com dados diferentes dos publicados aqui.</small>
+      </div>
+      <div class="bank">
+        <div><span>Banco</span><b>Banco do Brasil</b></div>
+        <div><span>Agência</span><b>7142-0</b></div>
+        <div><span>Conta</span><b>7978-2</b></div>
+        <div><span>CNPJ</span><b>22.400.007/0001-33</b></div>
+        <div><span>Chave PIX (CNPJ)</span><b>22400007000133<button class="copy" id="copiar-pix" data-pix="22400007000133"><svg class="ico"><use href="#i-copy"/></svg><span>Copiar</span></button></b></div>
+      </div>
+    </div>
+    <button class="give-close" id="fechar-contribua" aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+</dialog>
+
+<script>document.documentElement.classList.add("js")</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M9 7h6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 11h8"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5v-6a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 4 15.5V12a1.5 1.5 0 0 1 3 0v2"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1ZM17 9a3 3 0 0 1 0 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1-1 1.7-2 1.7A6.3 6.3 0 0 1 8 9c0-1 .7-1.8 1.7-2l.8 1.8Z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="IPBRSD, início"><img src="img/logo.jpg" alt="" width="40" height="40"><span><b>IPBRSD</b><small>Residencial Santos Dumont</small></span></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#programacao">Programação</a>
+      <a href="#igreja">A igreja</a>
+      <a href="#ministerios">Ministérios</a>
+      <a href="#lideranca">Liderança</a>
+      <a href="#visite">Visite-nos</a>
+      <a href="#contribua" data-contribua>Contribua</a>
+    </nav>
+    <a class="btn btn-line btn-member" href="/"><svg class="ico"><use href="#i-lock"/></svg>Área de membros</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a href="#programacao">Programação</a>
+  <a href="#igreja">A igreja</a>
+  <a href="#ministerios">Ministérios</a>
+  <a href="#lideranca">Liderança</a>
+  <a href="#visite">Visite-nos</a>
+  <a href="#contribua" data-contribua>Contribua</a>
+  <a class="btn btn-green" href="/"><svg class="ico"><use href="#i-lock"/></svg>Área de membros</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <img class="hero-img" src="img/g-louvor2.jpg" alt="Templo da IPBRSD durante um culto, com a cruz ao fundo" width="1600" height="1200" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow" data-hero><svg class="ico"><use href="#i-pin"/></svg>Santa Maria, Brasília · desde 2000</span>
+    <h1><span class="ln"><span>Uma igreja reunida</span></span><span class="ln"><span>em torno da Palavra</span></span></h1>
+    <p class="lead" data-hero>Somos a Igreja Presbiteriana do Brasil no Residencial Santos Dumont. Aos domingos, Escola Bíblica às 9h e culto às 18h. Você e sua família são nossos convidados.</p>
+    <div class="hero-actions" data-hero>
+      <a class="btn btn-light" href="#programacao">Ver a programação<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="#visite">Como chegar</a>
+    </div>
+    <div class="next" id="proximo" data-hero aria-live="polite">
+      <div class="next-day"><b id="nx-dia">—</b><small id="nx-mes"></small></div>
+      <div class="next-info"><span>Próximo encontro</span><b id="nx-nome">Culto de Louvor e Adoração</b></div>
+      <div class="next-when" id="nx-quando"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAÇÃO -->
+<section class="sec" id="programacao">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><span class="kicker">Programação semanal</span><h2>Durante a semana, sempre há um lugar para você</h2></div>
+      <p>Estudo bíblico, culto, oração e ação na comunidade. Chegue alguns minutos antes e seja bem-vindo.</p>
+    </div>
+    <div class="week" id="semana" data-reveal></div>
+  </div>
+</section>
+
+<!-- A IGREJA -->
+<section class="sec" id="igreja" style="padding-top:0">
+  <div class="wrap">
+    <div class="about">
+      <figure class="about-photo" data-reveal><img src="img/fachada.jpg" alt="Fachada da IPBRSD, com o painel de pastilhas verdes e o letreiro Igreja Presbiteriana do Brasil" width="1448" height="1086" loading="lazy"><figcaption><svg class="ico"><use href="#i-pin"/></svg>Quadra QC 1, Lotes 04/06</figcaption></figure>
+      <div class="about-text" data-reveal>
+        <span class="kicker">Nossa história</span>
+        <h2>De uma casa alugada a um templo de três andares</h2>
+        <p>Em 2000, a Primeira Igreja Presbiteriana de Taguatinga começou um trabalho no Condomínio Residencial Santos Dumont. Saulo Dourado Pereira visitava famílias nos fins de semana, e os primeiros encontros aconteceram nas casas dos irmãos.</p>
+        <p>Os cultos passaram para uma residência alugada e, quando foi preciso devolvê-la, a congregação se mudou para a sede própria, ainda em obras. Hoje o templo está pronto, com culto todos os domingos e uma igreja que continua crescendo.</p>
+      </div>
+    </div>
+
+    <div class="timeline" data-reveal>
+      <span class="fill" id="tl-fill" aria-hidden="true"></span>
+      <div class="tl"><b>2000</b><span>Primeiras reuniões nas casas e, em março, uma residência alugada vira congregação</span></div>
+      <div class="tl"><b>2009</b><span>Em 4 de novembro começa a construção do templo definitivo</span></div>
+      <div class="tl"><b>2010</b><span>Em 28 de junho a congregação se muda para a sede própria</span></div>
+      <div class="tl"><b>Hoje</b><span>Templo concluído, Escola Bíblica às 9h e culto às 18h aos domingos</span></div>
+    </div>
+
+    <div class="mvv" data-reveal>
+      <article><h3>Missão</h3><p>Glorificar a Deus, proclamar o Evangelho de Jesus Cristo, fazer discípulos, ensinar a Palavra de Deus e servir ao próximo com amor.</p></article>
+      <article><h3>Visão</h3><p>Ser uma igreja fiel às Escrituras, comprometida com a pregação, o discipulado, a edificação dos crentes e a expansão do Reino de Deus no Brasil e no mundo.</p></article>
+      <article><h3>Valores</h3><ul>
+        <li><b>A Bíblia</b> como única regra de fé e prática</li>
+        <li><b>Soberania de Deus</b> sobre todas as coisas</li>
+        <li><b>Pregação e ensino</b> expositivos</li>
+        <li><b>Missões</b>, comunhão e serviço ao próximo</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- PASTOR + ÚLTIMO CULTO -->
+<section class="sec dark" id="pastor">
+  <div class="wrap">
+    <div class="pastor">
+      <figure class="pastor-photo" data-reveal><img src="img/pastor.jpg" alt="Rev. Saulo Dourado pregando no púlpito" width="717" height="900" loading="lazy"></figure>
+      <div data-reveal>
+        <span class="kicker">Nosso pastor</span>
+        <h2>Rev. Saulo Dourado</h2>
+        <blockquote>Uma refeição, um café, um abraço ou uma visita podem ser a maneira pela qual alguém percebe que Deus se lembra dele.<cite>Resumo da mensagem em Filipenses 4, 6 de dezembro de 2026</cite></blockquote>
+        <p class="bio">Esteve à frente do trabalho desde as primeiras visitas às famílias do condomínio, em 2000. Quer conversar, pedir oração ou marcar uma visita? Fale com ele pelo WhatsApp da igreja.</p>
+        <div class="hero-actions"><a class="btn btn-light" href="https://wa.me/5561981723203" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Falar com o pastor</a></div>
+      </div>
+    </div>
+
+    <div class="video" id="culto">
+      <div class="player" data-reveal>
+        <img src="https://i.ytimg.com/vi/4xxmta-oICI/hqdefault.jpg" alt="" loading="lazy">
+        <button id="play" aria-label="Assistir ao culto de 6 de dezembro de 2026"><span class="play"><svg class="ico"><use href="#i-play"/></svg></span></button>
+      </div>
+      <div data-reveal>
+        <span class="kicker">Último culto</span>
+        <h3>Tudo posso naquele que me fortalece</h3>
+        <div class="meta"><span><svg class="ico"><use href="#i-book"/></svg>Filipenses 4:10–23</span><span><svg class="ico"><use href="#i-cal"/></svg>Domingo, 6 de dezembro</span></div>
+        <p>Culto solene com Santa Ceia. Três ensinamentos: gratidão pela providência de Deus, contentamento nele e confiança nas suas promessas.</p>
+        <a class="link" href="https://www.youtube.com/@ipbresidencialsantosdumont5684/streams" target="_blank" rel="noopener">Todos os cultos no YouTube<svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTÉRIOS -->
+<section class="sec" id="ministerios">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><span class="kicker">Sociedades e ministérios</span><h2>Cada idade tem o seu lugar na igreja</h2></div>
+      <p>Crianças, adolescentes, jovens, mulheres, homens e casais se reúnem para estudar a Bíblia, servir e conviver.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Tipo de grupo" id="tabs">
+      <span class="pill" id="pill" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" aria-controls="grupos" data-tab="soc">Sociedades</button>
+      <button role="tab" aria-selected="false" aria-controls="grupos" data-tab="min">Ministérios</button>
+    </div>
+    <div class="groups" id="grupos" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="sec" id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><span class="kicker">Na comunidade</span><h2>A igreja fora das quatro paredes</h2></div>
+      <p>Projetos de evangelismo e cuidado que levam a Palavra e o alimento a quem precisa em Santa Maria.</p>
+    </div>
+    <div class="projects" data-reveal>
+      <article class="project"><svg class="ico"><use href="#i-heart"/></svg><h3>Projeto AME</h3><span class="when">Sextas, 19h30, a cada 15 dias</span><p>No Hospital Regional de Santa Maria: pregação, oração, cânticos e distribuição de sopa, lanche e café a pacientes e acompanhantes.</p></article>
+      <article class="project"><svg class="ico"><use href="#i-megaphone"/></svg><h3>Projeto IDE</h3><span class="when">A cada 15 dias</span><p>Evangelismo em praça pública no Total Ville, com panfletos, leitura bíblica, oração e hinos.</p></article>
+      <article class="project"><svg class="ico"><use href="#i-anchor"/></svg><h3>Culto na Marinha</h3><span class="when">Quartas, 19h</span><p>Todas as quartas-feiras a igreja realiza um culto na Marinha.</p></article>
+      <article class="project"><svg class="ico"><use href="#i-hand"/></svg><h3>Projeto 60+</h3><span class="when">Reuniões de oração</span><p>Reuniões de oração e comunhão do grupo 60+ da igreja.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- LIDERANÇA -->
+<section class="sec leaders" id="lideranca" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><span class="kicker">Liderança</span><h2>Quem cuida da igreja</h2></div>
+      <p>O Conselho, formado pelo pastor e pelos presbíteros eleitos, governa a igreja. A Junta Diaconal coordena o serviço e o cuidado com os irmãos.</p>
+    </div>
+    <h3 class="group-title" data-reveal>Conselho</h3>
+    <div class="people" data-reveal>
+      <div class="person"><img src="img/pastor.jpg" alt="" loading="lazy" style="object-position:50% 15%"><b>Saulo Dourado</b><span>Pastor e presidente</span></div>
+      <div class="person"><img src="img/p-joao.jpg" alt="" loading="lazy"><b>João Paulo</b><span>Presbítero e seminarista</span></div>
+      <div class="person"><img src="img/p-miranda.jpg" alt="" loading="lazy"><b>José Miranda</b><span>Presbítero</span></div>
+      <div class="person"><img src="img/p-rudson.jpg" alt="" loading="lazy"><b>Rudson Ferreira</b><span>Presbítero</span></div>
+      <div class="person"><img src="img/p-weudes.jpg" alt="" loading="lazy"><b>José Weudes</b><span>Presbítero</span></div>
+    </div>
+    <h3 class="group-title" data-reveal>Junta Diaconal</h3>
+    <div class="people" data-reveal>
+      <div class="person"><img src="img/d-santana.jpg" alt="" loading="lazy"><b>Benival Santana</b><span>Diácono</span></div>
+      <div class="person"><img src="img/d-rubens.jpg?v=4" alt="" loading="lazy"><b>Rubens Carlos</b><span>Diácono</span></div>
+      <div class="person"><img src="img/d-welder.jpg" alt="" loading="lazy"><b>Welder Nunes</b><span>Diácono</span></div>
+      <div class="person"><img src="img/d-mack.jpg" alt="" loading="lazy"><b>Luis Mack</b><span>Diácono e tesoureiro</span></div>
+      <div class="person"><img src="img/d-maurizan.jpg" alt="" loading="lazy"><b>Maurizan</b><span>Diácono</span></div>
+      <div class="person"><img src="img/d-zaldivar.jpg" alt="" loading="lazy"><b>Zaldivar Matos</b><span>Diácono</span></div>
+      <div class="person"><img src="img/d-paulo.jpg?v=2" alt="" loading="lazy"><b>Paulo Matos</b><span>Diácono</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="sec" id="galeria" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><span class="kicker">Galeria</span><h2>A vida da igreja</h2></div>
+      <p>Cultos, encontros da SAF, da UPA e mutirões da UPH no templo.</p>
+    </div>
+    <div class="gallery" data-reveal>
+      <figure class="g1"><img src="img/g-louvor4.jpg" alt="Ministério de louvor durante o culto" loading="lazy"></figure>
+      <figure class="g2"><img src="img/g-saf3.jpg" alt="Encontro da Sociedade Auxiliadora Feminina" loading="lazy"></figure>
+      <figure class="g3"><img src="img/g-upa1.jpg" alt="Adolescentes da UPA reunidos ao ar livre" loading="lazy"></figure>
+      <figure class="g4"><img src="img/g-uph3.jpg" alt="Homens da UPH em mutirão de reforma no templo" loading="lazy"></figure>
+      <figure class="g5"><img src="img/g-upa2.jpg" alt="Reunião da UPA" loading="lazy"></figure>
+      <figure class="g6"><img src="img/g-louvor1.jpg" alt="Congregação durante o louvor" loading="lazy"></figure>
+      <figure class="g7"><img src="img/g-saf1.jpg" alt="Visita da SAF a uma irmã" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISITE -->
+<section class="sec" id="visite" style="padding-top:0">
+  <div class="wrap visit">
+    <div data-reveal>
+      <span class="kicker">Visite-nos</span>
+      <h2>Venha nos visitar</h2>
+      <div class="contacts">
+        <div class="contact"><svg class="ico"><use href="#i-pin"/></svg><div><span>Endereço</span><b>Quadra QC 1, SN, Lotes 04/06<br>Residencial Santos Dumont, Santa Maria, Brasília/DF<br>CEP 72592-301, próximo à entrada do condomínio</b></div></div>
+        <div class="contact"><svg class="ico"><use href="#i-phone"/></svg><div><span>Telefone e WhatsApp</span><b><a href="https://wa.me/5561981723203" target="_blank" rel="noopener">(61) 98172-3203</a></b></div></div>
+        <div class="contact"><svg class="ico"><use href="#i-mail"/></svg><div><span>E-mail</span><b><a href="mailto:social.ipbrsd@gmail.com">social.ipbrsd@gmail.com</a></b></div></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/ipb.rsd/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+        <a href="https://www.youtube.com/@ipbresidencialsantosdumont5684" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/IPBRSDUMONT" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+        <a href="https://wa.me/5561981723203" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+      </div>
+    </div>
+    <div class="map" data-reveal>
+      <iframe title="Mapa da IPBRSD" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Igreja+Presbiteriana+Residencial+Santos+Dumont,+Santa+Maria,+Bras%C3%ADlia+DF&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="" width="40" height="40"><span><b>IPBRSD</b><small>Igreja Presbiteriana do Brasil</small></span></a>
+        <p>Igreja Presbiteriana do Brasil no Residencial Santos Dumont, Santa Maria, Brasília/DF.</p>
+      </div>
+      <div><h4>A igreja</h4><ul><li><a href="#igreja">Nossa história</a></li><li><a href="#lideranca">Liderança</a></li><li><a href="#ministerios">Ministérios</a></li><li><a href="#contribua" data-contribua>Contribua</a></li></ul></div>
+      <div><h4>Encontros</h4><ul><li>Domingo, 9h · Escola Bíblica</li><li>Domingo, 18h · Culto</li><li>Quinta, 20h · Oração</li></ul></div>
+      <div><h4>Membros</h4><ul><li><a href="/">Área de membros</a></li><li><a href="https://ipb.org.br/" target="_blank" rel="noopener">Site da IPB</a></li><li><a href="https://play.google.com/store/apps/details?id=br.org.presbiterianasantosdumont.appEK2031" target="_blank" rel="noopener">App da igreja</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="ano">2026</span> IPBRSD</span><span>Soli Deo Gloria</span></div>
+  </div>
+</footer>
+
+<script src="vendor/motion.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const M = window.Motion;
+  const EASE = [.22, 1, .36, 1];
+  const anima = (el, kf, op = {}) => (M && !reduz) ? M.animate(el, kf, { ease: EASE, ...op }) : null;
+  // sem Motion (ou com movimento reduzido), mostra tudo de uma vez
+  if (!M || reduz) document.documentElement.classList.remove("js");
+
+  /* ---------- programação semanal ---------- */
+  // dia: 0 = domingo ... 6 = sábado
+  const SEMANA = [
+    { dia: 0, h: 9,  m: 0,  nome: "Escola Bíblica Dominical", desc: "Estudo da Bíblia aos domingos pela manhã", tag: "No templo" },
+    { dia: 0, h: 18, m: 0,  nome: "Culto Público de Louvor e Adoração", desc: "Pregação da Palavra, hinos e oração. Transmitido no YouTube", tag: "No templo" },
+    { dia: 3, h: 19, m: 0,  nome: "Culto na Marinha", desc: "Culto semanal realizado pela igreja na Marinha", tag: "Marinha" },
+    { dia: 4, h: 20, m: 0,  nome: "Reunião de Oração", desc: "Encontro semanal de oração da igreja", tag: "No templo" },
+    { dia: 5, h: 19, m: 30, nome: "Projeto AME", desc: "Evangelismo e alimento no Hospital Regional de Santa Maria, a cada 15 dias", tag: "HRSM" },
+  ];
+  const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  const MESES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+  const hora = (s) => `${String(s.h).padStart(2, "0")}h${s.m ? String(s.m).padStart(2, "0") : ""}`;
+  const hoje = new Date();
+  $("#semana").innerHTML = SEMANA.map((s, i) => {
+    const ehHoje = s.dia === hoje.getDay() && (i === 0 || SEMANA[i - 1].dia !== s.dia);
+    return `<div class="slot${ehHoje ? " today" : ""}">
+      <div class="slot-day">${DIAS[s.dia]}</div>
+      <div class="slot-time"><svg class="ico"><use href="#i-clock"/></svg>${hora(s)}</div>
+      <div class="slot-what"><b>${s.nome}</b><span>${s.desc}</span></div>
+      <div class="slot-tag">${s.tag}</div>
+    </div>`;
+  }).join("");
+
+  // próximo encontro (sem o AME, que é quinzenal)
+  const candidatos = SEMANA.filter(s => s.nome !== "Projeto AME").map(s => {
+    const d = new Date(hoje); d.setHours(s.h, s.m, 0, 0);
+    let dif = (s.dia - hoje.getDay() + 7) % 7;
+    if (dif === 0 && d <= hoje) dif = 7;
+    d.setDate(d.getDate() + dif);
+    return { ...s, data: d, dif };
+  }).sort((a, b) => a.data - b.data);
+  const nx = candidatos[0];
+  $("#nx-dia").textContent = nx.data.getDate();
+  $("#nx-mes").textContent = MESES[nx.data.getMonth()];
+  $("#nx-nome").textContent = nx.nome;
+  $("#nx-quando").textContent = `${nx.dif === 0 ? "Hoje" : nx.dif === 1 ? "Amanhã" : DIAS[nx.dia]}, às ${hora(nx)}`;
+  $("#ano").textContent = hoje.getFullYear();
+
+  /* ---------- sociedades e ministérios ---------- */
+  const GRUPOS = {
+    soc: [
+      { sigla: "SAF", nome: "Sociedade Auxiliadora Feminina", img: "img/g-saf2.jpg", desc: "Estudos, oração e serviço. Às quintas, as irmãs visitam as casas de quem deseja receber uma visita.", quem: "Mulheres da igreja" },
+      { sigla: "UPH", nome: "União Presbiteriana de Homens", img: "img/g-uph2.jpg", desc: "Estudos, retiros e mutirões de reforma e manutenção do templo.", quem: "<b>Rubens Oliveira</b>, <b>Benival Santana</b> e <b>Antonio Borges</b>" },
+      { sigla: "UMP", nome: "União de Mocidade Presbiteriana", img: null, desc: "“Alegres na esperança.” Um culto da mocidade por mês, geralmente aos sábados, aberto a toda a igreja.", quem: "<b>Presb. João Paulo</b>" },
+      { sigla: "UPA", nome: "União Presbiteriana de Adolescentes", img: "img/g-upa3.jpg", desc: "Adolescentes de 12 a 18 anos: gincanas bíblicas, louvor, passeios, acampamento e intercâmbio com outras igrejas.", quem: "<b>Edna Gleice</b>" },
+      { sigla: "UCP", nome: "União de Crianças Presbiterianas", img: null, desc: "Encontros semanais com estudo bíblico, louvor e dinâmicas, além da Escola Bíblica de Férias.", quem: "<b>Elisangela Aguiar</b>" },
+    ],
+    min: [
+      { sigla: "Kyrios", nome: "Ministério Kyrios de Louvor", img: "img/g-louvor4.jpg", desc: "Conduz o louvor nos cultos, na oração, no AME, no IDE e na Escola Bíblica, com ensaios semanais.", quem: "<b>Wylerson</b>" },
+      { sigla: "CCJ", nome: "Crescendo com Jesus", img: "img/g-infantil.jpg", desc: "Ministério infantil: atividades, cânticos e estudos para as crianças crescerem na fé.", quem: "<b>Elisangela</b>" },
+      { sigla: "Coro", nome: "Coro Infantil com Jesus", img: null, desc: "As crianças aprendem a louvar a Deus com a música em cultos, cantatas e datas especiais.", quem: "<b>Solange Lima</b>" },
+      { sigla: "Casais", nome: "Ministério de Casais", img: null, desc: "Encontros frequentes, dinâmicas e aconselhamento para fortalecer as famílias.", quem: "<b>Maurizan</b> e <b>Solange Lima</b>" },
+      { sigla: "Missões", nome: "Evangelismo e Missões", img: null, desc: "Organiza o Projeto IDE no Total Ville e o Projeto AME no Hospital Regional de Santa Maria.", quem: "Toda a igreja participa" },
+      { sigla: "Mídia", nome: "Comunicação e Multimídia", img: "img/g-louvor1.jpg", desc: "Projeção nos cultos, transmissão ao vivo no YouTube e as redes sociais da igreja.", quem: "<b>Presb. Rudson Ferreira</b>" },
+    ],
+  };
+  const cartao = (g) => `<article class="group">
+      ${g.img ? `<div class="group-img"><img src="${g.img}" alt="" loading="lazy"></div>` : `<div class="group-img mono" aria-hidden="true">${g.sigla}</div>`}
+      <div class="group-body"><small>${g.sigla}</small><h3>${g.nome}</h3><p>${g.desc}</p><div class="who">${g.quem}</div></div>
+    </article>`;
+  const grupos = $("#grupos"), pill = $("#pill");
+  // a pílula desliza por transição CSS; os cartões novos entram em cascata com Motion
+  const posPill = (btn) => { pill.style.transform = `translateX(${btn.offsetLeft}px)`; pill.style.width = btn.offsetWidth + "px"; };
+  const mostrarGrupos = (k, animar) => {
+    grupos.innerHTML = GRUPOS[k].map(cartao).join("");
+    if (animar) anima(grupos.children, { opacity: [0, 1], y: [12, 0] }, { duration: .4, delay: M.stagger(.05) });
+  };
+  $$("#tabs button").forEach(b => b.onclick = () => {
+    if (b.getAttribute("aria-selected") === "true") return;
+    $$("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+    posPill(b);
+    mostrarGrupos(b.dataset.tab, true);
+  });
+  mostrarGrupos("soc", false);
+  pill.style.transition = "none"; posPill($("#tabs button")); requestAnimationFrame(() => pill.style.transition = "");
+  addEventListener("resize", () => posPill($('#tabs button[aria-selected="true"]')));
+  document.fonts?.ready.then(() => posPill($('#tabs button[aria-selected="true"]')));
+
+  /* ---------- vídeo (carrega o YouTube só ao clicar) ---------- */
+  $("#play").onclick = () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/4xxmta-oICI?autoplay=1";
+    f.title = "Culto de 6 de dezembro de 2026";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    $("#play").parentElement.replaceChildren(f);
+  };
+
+  /* ---------- contribua: janela aberta pelo menu ---------- */
+  const dlgGive = $("#contribua");
+  const abrirContribua = () => { if (!dlgGive.open){ dlgGive.showModal(); anima(dlgGive, { opacity: [0, 1], y: [12, 0] }, { duration: .3 }); } };
+  $$("[data-contribua]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); abrirContribua(); }));
+  $("#fechar-contribua").onclick = () => dlgGive.close();
+  dlgGive.addEventListener("click", (e) => { if (e.target === dlgGive) dlgGive.close(); });  // clique fora fecha
+  if (location.hash === "#contribua") abrirContribua();
+
+  /* ---------- copiar PIX ---------- */
+  $("#copiar-pix").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(b.dataset.pix); } catch { return; }
+    b.querySelector("span").textContent = "Copiado"; b.querySelector("use").setAttribute("href", "#i-check");
+    setTimeout(() => { b.querySelector("span").textContent = "Copiar"; b.querySelector("use").setAttribute("href", "#i-copy"); }, 2200);
+  };
+
+  /* ---------- cabeçalho e menu ---------- */
+  const top = $("#top"), drawer = $("#drawer"), burger = $("#burger");
+  const marcarTopo = () => top.classList.toggle("solid", scrollY > innerHeight * .6 || drawer.classList.contains("open"));
+  addEventListener("scroll", marcarTopo, { passive: true }); marcarTopo();
+  const fecharMenu = () => { drawer.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); burger.innerHTML = '<svg class="ico"><use href="#i-menu"/></svg>'; marcarTopo(); };
+  burger.onclick = () => {
+    const abrir = !drawer.classList.contains("open");
+    if (!abrir) return fecharMenu();
+    drawer.classList.add("open"); burger.setAttribute("aria-expanded", "true"); burger.setAttribute("aria-label", "Fechar menu");
+    burger.innerHTML = '<svg class="ico"><use href="#i-x"/></svg>'; marcarTopo();
+    anima(drawer.children, { opacity: [0, 1], y: [-6, 0] }, { duration: .25, delay: M?.stagger(.03) });
+  };
+  $$("#drawer a").forEach(a => a.addEventListener("click", fecharMenu));
+  addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) { fecharMenu(); burger.focus(); } });
+
+  if (!M || reduz) return;
+
+  /* ---------- Motion: entrada do hero ---------- */
+  M.animate(".hero-img", { scale: [1.08, 1] }, { duration: 1.6, ease: EASE });
+  M.animate(".hero h1 .ln span", { opacity: [0, 1], y: ["100%", "0%"] }, { duration: .9, ease: EASE, delay: M.stagger(.1, { startDelay: .15 }) });
+  M.animate("[data-hero]", { opacity: [0, 1], y: [16, 0] }, { duration: .7, ease: EASE, delay: M.stagger(.08, { startDelay: .45 }) });
+  // leve paralaxe da foto ao rolar
+  M.scroll(M.animate(".hero-img", { y: ["0%", "12%"] }, { ease: "linear" }), { target: $(".hero"), offset: ["start start", "end start"] });
+
+  /* ---------- Motion: revelar ao rolar ---------- */
+  // Transição em CSS (não depende de requestAnimationFrame). Além do IntersectionObserver,
+  // confere a posição ao rolar: se um deles falhar, o conteúdo aparece mesmo assim.
+  const pendentes = new Set($$("[data-reveal]"));
+  const revelar = (el) => {
+    if (!pendentes.delete(el)) return;
+    [...el.children].forEach((c, i) => c.style.transitionDelay = (i * .06) + "s");
+    el.classList.add("in");
+  };
+  const conferir = () => pendentes.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .9 && r.bottom > 0) revelar(el); });
+  if ("IntersectionObserver" in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ revelar(e.target); io.unobserve(e.target); } }), { threshold: .1 });
+    pendentes.forEach(el => io.observe(el));
+  }
+  addEventListener("scroll", conferir, { passive: true });
+  addEventListener("hashchange", () => setTimeout(conferir, 50));
+  conferir();
+  // linha do tempo se preenche quando aparece
+  M.inView(".timeline", () => { M.animate("#tl-fill", { scaleX: [0, 1] }, { duration: 1.2, ease: EASE, delay: .3 }); }, { amount: .5 });
+})();
+</script>
+</body>
+</html>
