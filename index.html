@@ -283,6 +283,7 @@ footer{background:var(--night);color:rgba(255,255,255,.75);padding:72px 0 40px}
   .js [data-reveal]>*,.js .hero h1 .ln span,.js .hero [data-hero]{opacity:1!important}
 }
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <dialog class="give-dlg" id="contribua" aria-labelledby="contribua-t">
@@ -343,7 +344,7 @@ footer{background:var(--night);color:rgba(255,255,255,.75);padding:72px 0 40px}
       <a href="#visite">Visite-nos</a>
       <a href="#contribua" data-contribua>Contribua</a>
     </nav>
-    <a class="btn btn-line btn-member" href="/cadastro">Faça seu cadastro</a>
+    <a class="btn btn-line btn-member" href="/cadastro" data-cadastro>Faça seu cadastro</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
 </header>
@@ -354,7 +355,7 @@ footer{background:var(--night);color:rgba(255,255,255,.75);padding:72px 0 40px}
   <a href="#lideranca">Liderança</a>
   <a href="#visite">Visite-nos</a>
   <a href="#contribua" data-contribua>Contribua</a>
-  <a class="btn btn-green" href="/cadastro">Faça seu cadastro</a>
+  <a class="btn btn-green" href="/cadastro" data-cadastro>Faça seu cadastro</a>
 </nav>
 
 <main>
@@ -565,12 +566,16 @@ footer{background:var(--night);color:rgba(255,255,255,.75);padding:72px 0 40px}
       </div>
       <div><h4>A igreja</h4><ul><li><a href="#igreja">Nossa história</a></li><li><a href="#lideranca">Liderança</a></li><li><a href="#ministerios">Ministérios</a></li><li><a href="#contribua" data-contribua>Contribua</a></li></ul></div>
       <div><h4>Encontros</h4><ul><li>Domingo, 9h · Escola Bíblica</li><li>Domingo, 18h · Culto</li><li>Quinta, 20h · Oração</li></ul></div>
-      <div><h4>Membros</h4><ul><li><a href="/cadastro">Faça seu cadastro</a></li><li><a href="https://ipb.org.br/" target="_blank" rel="noopener">Site da IPB</a></li><li><a href="https://play.google.com/store/apps/details?id=br.org.presbiterianasantosdumont.appEK2031" target="_blank" rel="noopener">App da igreja</a></li></ul></div>
+      <div><h4>Membros</h4><ul><li><a href="/cadastro" data-cadastro>Faça seu cadastro</a></li><li><a href="https://ipb.org.br/" target="_blank" rel="noopener">Site da IPB</a></li><li><a href="https://play.google.com/store/apps/details?id=br.org.presbiterianasantosdumont.appEK2031" target="_blank" rel="noopener">App da igreja</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="ano">2026</span> IPBRSD</span><span>Soli Deo Gloria</span></div>
   </div>
 </footer>
 
+<script>
+// Botões "Faça seu cadastro": levam ao link de cadastro do sistema da igreja (endereço em config.js)
+if (window.IPB_SISTEMA) document.querySelectorAll("[data-cadastro]").forEach(a => a.href = window.IPB_SISTEMA.replace(/\/+$/, "") + "/cadastro");
+</script>
 <script src="vendor/motion.js"></script>
 <script>
 (() => {
